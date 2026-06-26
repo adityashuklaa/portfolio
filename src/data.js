@@ -40,21 +40,29 @@ export const experience = [
   },
 ]
 
+// For each project, fill `repo` with the GitHub repo URL and `live` with the
+// deployed demo URL. Leave a field as '' (empty) to hide that button.
 export const projects = [
   {
     title: 'AI-Driven News Processing Engine',
     stack: ['n8n', 'OCR', 'LLM'],
     desc: 'Automated pipeline that converts newspaper images into search-ready, machine-readable datasets using OCR, then categorizes and summarizes multilingual content automatically.',
+    repo: '', // e.g. 'https://github.com/adityashuklaa/news-engine'
+    live: '',
   },
   {
     title: 'Automated Data Analytics Utility',
     stack: ['Python', 'Pandas', 'NumPy'],
     desc: 'A Python tool that cleans messy academic datasets and generates automated summary insights with minimal manual work.',
+    repo: '',
+    live: '',
   },
   {
     title: 'SEO Traffic Analysis',
     stack: ['Python', 'Analytics', 'Data Viz'],
     desc: 'Analysis of real web traffic and keyword data to understand what drives growth — turning raw analytics into visual, decision-ready reporting.',
+    repo: '',
+    live: '',
   },
 ]
 

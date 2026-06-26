@@ -202,6 +202,20 @@ export default function App() {
                 <div className="proj-stack">
                   {p.stack.map((t) => <span key={t}>{t}</span>)}
                 </div>
+                {(p.repo || p.live) && (
+                  <div className="proj-links">
+                    {p.repo && (
+                      <a href={p.repo} target="_blank" rel="noreferrer" className="proj-link">
+                        Code →
+                      </a>
+                    )}
+                    {p.live && (
+                      <a href={p.live} target="_blank" rel="noreferrer" className="proj-link live">
+                        Live →
+                      </a>
+                    )}
+                  </div>
+                )}
               </motion.div>
             ))}
           </div>

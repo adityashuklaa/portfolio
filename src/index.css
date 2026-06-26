@@ -243,6 +243,23 @@ h2.section-title {
   padding: 5px 10px;
   border-radius: 8px;
 }
+.proj-links { display: flex; gap: 12px; margin-top: 18px; }
+.proj-link {
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 9px 18px;
+  border-radius: 100px;
+  border: 1px solid var(--glass-border);
+  background: rgba(123, 92, 255, 0.12);
+  transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+}
+.proj-link:hover { transform: translateY(-2px); background: rgba(123, 92, 255, 0.28); }
+.proj-link.live {
+  background: linear-gradient(120deg, var(--accent), var(--accent2));
+  border: none;
+  color: #fff;
+}
+.proj-link.live:hover { box-shadow: 0 10px 30px rgba(123, 92, 255, 0.4); }
 
 /* contact */
 .contact { text-align: center; padding-bottom: 140px; }
