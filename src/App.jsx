@@ -2,15 +2,19 @@ import { Suspense, useEffect, useState } from 'react'
 import { motion, useScroll, useSpring } from 'framer-motion'
 import Scene from './components/Scene.jsx'
 import Loader from './components/Loader.jsx'
+import Cursor from './components/Cursor.jsx'
+import Aurora from './components/Aurora.jsx'
+import FloatingOrbs from './components/FloatingOrbs.jsx'
+import { Magnetic, TiltCard, RevealWords } from './components/motion.jsx'
 import { profile, skills, experience, projects, education } from './data.js'
 
 const SECTIONS = [
-  { id: 'hero', label: 'Intro', accent: '#34e3ff', accent2: '#ff5ca8' },
-  { id: 'about', label: 'About', accent: '#7b5cff', accent2: '#34e3ff' },
-  { id: 'skills', label: 'Skills', accent: '#34e3ff', accent2: '#9d7bff' },
-  { id: 'work', label: 'Work', accent: '#ff5ca8', accent2: '#7b5cff' },
-  { id: 'projects', label: 'Projects', accent: '#ffd166', accent2: '#ff5ca8' },
-  { id: 'contact', label: 'Contact', accent: '#34e3ff', accent2: '#ff5ca8' },
+  { id: 'hero', label: 'Intro', accent: '#34e3ff', accent2: '#ff5ca8', hue: 0 },
+  { id: 'about', label: 'About', accent: '#7b5cff', accent2: '#34e3ff', hue: 45 },
+  { id: 'skills', label: 'Skills', accent: '#34e3ff', accent2: '#9d7bff', hue: 130 },
+  { id: 'work', label: 'Work', accent: '#ff5ca8', accent2: '#7b5cff', hue: 220 },
+  { id: 'projects', label: 'Projects', accent: '#ffd166', accent2: '#ff5ca8', hue: 300 },
+  { id: 'contact', label: 'Contact', accent: '#34e3ff', accent2: '#ff5ca8', hue: 350 },
 ]
 
 const reveal = {
@@ -64,20 +68,25 @@ export default function App() {
   const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 30 })
   const active = useActiveSection()
 
-  // shift the global accent colors as the active section changes
+  // shift the global accent colors + aurora hue as the active section changes
   useEffect(() => {
     const s = SECTIONS[active]
-    document.documentElement.style.setProperty('--accent', s.accent)
-    document.documentElement.style.setProperty('--accent2', s.accent2)
+    const root = document.documentElement.style
+    root.setProperty('--accent', s.accent)
+    root.setProperty('--accent2', s.accent2)
+    root.setProperty('--hue', `${s.hue}deg`)
   }, [active])
 
   return (
     <>
       <Loader />
+      <Cursor />
 
       <Suspense fallback={null}>
         <Scene />
       </Suspense>
+      <Aurora />
+      <FloatingOrbs />
       <div className="vignette" />
 
       <motion.div className="progress" style={{ scaleX }} />
@@ -85,9 +94,11 @@ export default function App() {
       {/* side dot navigation */}
       <nav className="dotnav">
         {SECTIONS.map((s, i) => (
-          <a key={s.id} href={`#${s.id}`} className={`dot ${active === i ? 'on' : ''}`}>
-            <span className="dot-label">{s.label}</span>
-          </a>
+          <Magnetic key={s.id} strength={0.6}>
+            <a href={`#${s.id}`} className={`dot ${active === i ? 'on' : ''}`}>
+              <span className="dot-label">{s.label}</span>
+            </a>
+          </Magnetic>
         ))}
       </nav>
 
@@ -126,8 +137,8 @@ export default function App() {
             {profile.tagline}
           </motion.p>
           <motion.div variants={reveal} initial="hidden" animate="show" custom={4} className="cta">
-            <a className="btn primary" href="#projects">View my work →</a>
-            <a className="btn" href={`mailto:${profile.email}`}>Get in touch</a>
+            <Magnetic><a className="btn primary" href="#projects">View my work →</a></Magnetic>
+            <Magnetic><a className="btn" href={`mailto:${profile.email}`}>Get in touch</a></Magnetic>
           </motion.div>
           <div className="scroll-hint">scroll — the universe reshapes ↓</div>
         </header>
@@ -146,7 +157,7 @@ export default function App() {
         {/* ABOUT */}
         <Section id="about">
           <motion.span variants={reveal} className="eyebrow">01 — About</motion.span>
-          <motion.h2 variants={reveal} className="section-title">Data, made decision-ready.</motion.h2>
+          <h2 className="section-title"><RevealWords text="Data, made decision-ready." /></h2>
           <motion.p variants={reveal} className="lead">{profile.summary}</motion.p>
           <motion.div variants={reveal} style={{ marginTop: 28 }} className="card">
             <strong>{education.degree}</strong>
@@ -159,7 +170,7 @@ export default function App() {
         {/* SKILLS */}
         <Section id="skills">
           <motion.span variants={reveal} className="eyebrow">02 — Toolkit</motion.span>
-          <motion.h2 variants={reveal} className="section-title">What I build with</motion.h2>
+          <h2 className="section-title"><RevealWords text="What I build with" /></h2>
           <div className="skill-grid">
             {skills.map((s, i) => (
               <motion.div key={s.group} variants={reveal} custom={i} className="card">
@@ -175,7 +186,7 @@ export default function App() {
         {/* EXPERIENCE */}
         <Section id="work">
           <motion.span variants={reveal} className="eyebrow">03 — Experience</motion.span>
-          <motion.h2 variants={reveal} className="section-title">Where I've worked</motion.h2>
+          <h2 className="section-title"><RevealWords text="Where I've worked" /></h2>
           <div className="timeline">
             {experience.map((e, i) => (
               <motion.div key={e.role} variants={reveal} custom={i} className="tl-item">
@@ -193,29 +204,31 @@ export default function App() {
         {/* PROJECTS */}
         <Section id="projects">
           <motion.span variants={reveal} className="eyebrow">04 — Selected work</motion.span>
-          <motion.h2 variants={reveal} className="section-title">Projects</motion.h2>
+          <h2 className="section-title"><RevealWords text="Projects" /></h2>
           <div className="proj-grid">
             {projects.map((p, i) => (
-              <motion.div key={p.title} variants={reveal} custom={i} className="card tilt">
-                <h3>{p.title}</h3>
-                <p>{p.desc}</p>
-                <div className="proj-stack">
-                  {p.stack.map((t) => <span key={t}>{t}</span>)}
-                </div>
-                {(p.repo || p.live) && (
-                  <div className="proj-links">
-                    {p.repo && (
-                      <a href={p.repo} target="_blank" rel="noreferrer" className="proj-link">
-                        Code →
-                      </a>
-                    )}
-                    {p.live && (
-                      <a href={p.live} target="_blank" rel="noreferrer" className="proj-link live">
-                        Live →
-                      </a>
-                    )}
+              <motion.div key={p.title} variants={reveal} custom={i}>
+                <TiltCard className="card spotlight">
+                  <h3>{p.title}</h3>
+                  <p>{p.desc}</p>
+                  <div className="proj-stack">
+                    {p.stack.map((t) => <span key={t}>{t}</span>)}
                   </div>
-                )}
+                  {(p.repo || p.live) && (
+                    <div className="proj-links">
+                      {p.repo && (
+                        <a href={p.repo} target="_blank" rel="noreferrer" className="proj-link">
+                          Code →
+                        </a>
+                      )}
+                      {p.live && (
+                        <a href={p.live} target="_blank" rel="noreferrer" className="proj-link live">
+                          Live →
+                        </a>
+                      )}
+                    </div>
+                  )}
+                </TiltCard>
               </motion.div>
             ))}
           </div>
@@ -225,14 +238,14 @@ export default function App() {
         <Section id="contact">
           <div className="contact">
             <motion.span variants={reveal} className="eyebrow">05 — Contact</motion.span>
-            <motion.h2 variants={reveal} className="section-title">Let's build something with data.</motion.h2>
+            <h2 className="section-title"><RevealWords text="Let's build something with data." /></h2>
             <motion.a variants={reveal} className="big-mail" href={`mailto:${profile.email}`}>
               {profile.email}
             </motion.a>
             <motion.div variants={reveal} className="socials">
-              <a className="btn" href={profile.github} target="_blank" rel="noreferrer">GitHub</a>
-              <a className="btn" href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
-              <a className="btn" href={`tel:${profile.phone.replace(/\s/g, '')}`}>{profile.phone}</a>
+              <Magnetic><a className="btn" href={profile.github} target="_blank" rel="noreferrer">GitHub</a></Magnetic>
+              <Magnetic><a className="btn" href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a></Magnetic>
+              <Magnetic><a className="btn" href={`tel:${profile.phone.replace(/\s/g, '')}`}>{profile.phone}</a></Magnetic>
             </motion.div>
           </div>
         </Section>
