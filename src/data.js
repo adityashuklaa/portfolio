@@ -60,6 +60,13 @@ export const projects = [
     live: '',
   },
   {
+    title: 'World Cup 2026 Bracket Predictor',
+    stack: ['React', 'Express', 'PostgreSQL'],
+    desc: 'Full-stack prediction game for the 2026 knockout rounds. Relational schema (teams ↔ fixtures ↔ predictions) with round-weighted leaderboard scoring computed on read in a single SQL query — no stored scores, so standings never go stale.',
+    repo: 'https://github.com/adityashuklaa/worldcup-2026-bracket-predictor',
+    live: '',
+  },
+  {
     title: 'AI-Driven News Processing Engine',
     stack: ['n8n', 'OCR', 'LLM'],
     desc: 'Automated pipeline that converts newspaper images into search-ready, machine-readable datasets using OCR, then categorizes and summarizes multilingual content automatically.',
